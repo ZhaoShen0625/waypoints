@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waypoints: trip and day planner</title>
+  <meta name="description" content="Plan trips day by day and schedule your days, with budgets, packing lists and calendar export. Works offline; your data stays in your browser.">
+  <meta name="theme-color" content="#1C2735">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="bar">
+    <h1 class="mark">Waypoints</h1>
+    <nav class="tabs" aria-label="Views">
+      <button type="button" data-view="trips" aria-pressed="true">Trips</button>
+      <button type="button" data-view="today" aria-pressed="false">Day planner</button>
+    </nav>
+  </header>
+  <main id="app"></main>
+  <footer class="foot">
+    <span>Your data is saved in this browser only.</span>
+    <button type="button" id="backup">Download backup</button>
+    <label class="filebtn">Restore backup<input type="file" id="restore" accept="application/json"></label>
+  </footer>
+  <dialog id="tripDialog">
+    <form method="dialog" id="tripForm">
+      <h2 id="tripDialogTitle">New trip</h2>
+      <label>Trip name<input name="name" required maxlength="60" placeholder="Lisbon long weekend"></label>
+      <div class="row2">
+        <label>First day<input type="date" name="start" required></label>
+        <label>Last day<input type="date" name="end" required></label>
+      </div>
+      <label>Home currency<input name="currency" required maxlength="3" value="GBP" pattern="[A-Za-z]{3}"></label>
+      <div class="actions">
+        <button value="cancel" formnovalidate class="ghost">Cancel</button>
+        <button value="ok" class="primary" id="tripDialogOk">Create trip</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
